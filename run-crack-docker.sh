@@ -4,4 +4,9 @@ if [ $# -lt 2 ]; then
     exit 1
 fi
 
-docker run --rm -v "$PWD":/app password-cracker bash -c "gcc -o crack CrackAZ99.c -lcrypt -pthread && ./crack '$1' $2"
+ENCRYPTED_PASSWORD="$1"
+NUM_THREADS="$2"
+
+
+docker run --rm -v "$PWD":/app password-cracker bash -c "gcc -o crack CrackAZ99.c -lcrypt -pthread && ./crack '$ENCRYPTED_PASSWORD' $NUM_THREADS"
+
